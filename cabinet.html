@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Личный кабинет | Коло</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="page-styles.css">
+  <link rel="stylesheet" href="cabinet.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">K</span><span>Кооператив «Коло»</span></a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="membership.html">Членство</a>
+      <a href="documents.html">Документы</a>
+      <a href="community.html">Общение</a>
+      <a href="voting.html">Голосование</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero cabinet-hero">
+      <p class="eyebrow">Личный кабинет</p>
+      <h1>Кабинет участника кооператива</h1>
+      <p>Доступ к ID, статусу регистрации, профессиональной анкете, документам, голосованиям и темам сообщества.</p>
+    </section>
+
+    <section class="content-section cabinet-login" id="memberLogin">
+      <div class="content-inner cabinet-login-inner">
+        <form class="panel cabinet-auth" id="memberAuthForm">
+          <h2>Вход участника</h2>
+          <label>ID участника<input name="memberId" autocomplete="username" required placeholder="KOLO-157"></label>
+          <label>Email <input name="memberEmail" type="email" placeholder="email@example.ch"></label>
+          <button class="button primary" type="submit">Войти в кабинет</button>
+          <p class="muted" id="memberAuthMessage">Для теста можно использовать ID из админ-панели: KOLO-157, KOLO-158, KOLO-159.</p>
+        </form>
+        <form class="panel cabinet-auth cabinet-admin-login cabinet-admin-standalone" data-cabinet-admin-form>
+          <h2>Вход администратора</h2>
+          <label>Код администратора<input name="adminCode" type="password" autocomplete="current-password" placeholder="KOLO-ADMIN" required></label>
+          <button class="button secondary" type="submit">Открыть админ-панель</button>
+          <p class="cabinet-muted" data-cabinet-admin-message>Администратор входит через кабинет, без отдельной ссылки в верхнем меню.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="content-section cabinet-dashboard" id="memberDashboard" hidden>
+      <div class="content-inner">
+        <div class="cabinet-toolbar">
+          <div>
+            <p class="eyebrow">Профиль участника</p>
+            <h2 id="memberGreeting">Добро пожаловать</h2>
+          </div>
+          <div class="cabinet-toolbar-actions">
+            <a class="button secondary" href="index.html#resume">Обновить анкету</a>
+            <button class="button secondary" id="memberLogoutButton" type="button">Выйти</button>
+          </div>
+        </div>
+
+        <div class="cabinet-stats">
+          <article><span>ID</span><strong id="cabinetMemberId">-</strong></article>
+          <article><span>Регистрация</span><strong id="cabinetMemberStatus">-</strong></article>
+          <article><span>Взнос</span><strong id="cabinetMemberAmount">0 CHF</strong></article>
+          <article><span>Анкета</span><strong id="cabinetResumeStatus">-</strong></article>
+        </div>
+
+        <div class="cabinet-grid">
+          <section class="cabinet-card">
+            <div class="cabinet-card-head">
+              <h3>Контактные данные</h3>
+              <span id="cabinetSavedState">Сохранено локально</span>
+            </div>
+            <form id="memberProfileForm" class="cabinet-form">
+              <label>Имя и фамилия<input name="name"></label>
+              <label>Email<input name="email" type="email"></label>
+              <label>Телефон<input name="phone"></label>
+              <label>Кантон<input name="canton"></label>
+              <label class="wide">Заметка участника<textarea name="memberNote" rows="4" placeholder="Что важно для координатора или команды"></textarea></label>
+              <button class="button primary" type="submit">Сохранить</button>
+            </form>
+          </section>
+
+          <section class="cabinet-card">
+            <h3>Профессиональная анкета</h3>
+            <div id="cabinetResume"></div>
+          </section>
+
+          <section class="cabinet-card">
+            <h3>Быстрые действия</h3>
+            <div class="cabinet-actions">
+              <a href="documents.html" data-cabinet-link="documents.html">Открыть документы</a>
+              <a href="voting.html" data-cabinet-link="voting.html">Перейти к голосованию</a>
+              <a href="community.html" data-cabinet-link="community.html">Темы сообщества</a>
+              <a href="reports.html" data-cabinet-link="reports.html">Новости и отчетность</a>
+              <a href="docs/membership-application.html" data-cabinet-link="docs/membership-application.html">Заявление о вступлении</a>
+              <a href="docs/code-of-ethics.html" data-cabinet-link="docs/code-of-ethics.html">Кодекс этики</a>
+            </div>
+            <form class="cabinet-admin-login" data-cabinet-admin-form>
+              <h4>Вход администратора</h4>
+              <label>Код администратора<input name="adminCode" type="password" autocomplete="current-password" placeholder="KOLO-ADMIN" required></label>
+              <button class="button secondary" type="submit">Открыть админ-панель</button>
+              <p class="cabinet-muted" data-cabinet-admin-message>Доступ администратора теперь открывается только через личный кабинет.</p>
+            </form>
+          </section>
+
+          <section class="cabinet-card">
+            <h3>Темы и активность</h3>
+            <div id="cabinetTopics"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>Кооператив «Коло»</span><a href="index.html">На главную</a></footer>
+  <script src="i18n.js?v=32"></script>
+  <script src="cabinet.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Администратор | Коло</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="page-styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">K</span><span>Кооператив «Коло»</span></a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="cooperative.html">О кооперативе</a>
+      <a href="membership.html">Членство</a>
+      <a href="reports.html">Отчетность</a>
+      <a href="cabinet.html">Кабинет</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero admin-hero">
+      <p class="eyebrow">Администрирование</p>
+      <h1>Рабочий кабинет администратора</h1>
+      <p>Проверка заявок, резюме, тем сообщества, статусов участников и экспорт данных кооператива.</p>
+    </section>
+
+    <section class="content-section admin-login" id="adminLogin">
+      <div class="content-inner admin-login-inner">
+        <form class="panel admin-auth" id="adminAuthForm">
+          <h2>Вход администратора</h2>
+          <label>Код доступа<input name="adminCode" type="password" autocomplete="current-password" required placeholder="KOLO-ADMIN"></label>
+          <button class="button primary" type="submit">Войти</button>
+          <p class="muted" id="adminAuthMessage">Демо-код: KOLO-ADMIN</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="content-section admin-dashboard" id="adminDashboard" hidden>
+      <div class="content-inner">
+        <div class="admin-toolbar">
+          <div>
+            <p class="eyebrow">Панель управления</p>
+            <h2>Данные платформы</h2>
+          </div>
+          <div class="admin-toolbar-actions">
+            <button class="button secondary" id="adminExportButton" type="button">Экспорт JSON</button>
+            <button class="button secondary" id="adminLogoutButton" type="button">Выйти</button>
+          </div>
+        </div>
+
+        <div class="admin-stats">
+          <article><strong id="adminMembers">0</strong><span>участников</span></article>
+          <article><strong id="adminPaid">0 CHF</strong><span>взносов</span></article>
+          <article><strong id="adminProfiles">0</strong><span>резюме</span></article>
+          <article><strong id="adminTopics">0</strong><span>тем сообщества</span></article>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Разделы администратора">
+          <button class="active" type="button" data-admin-tab="registrations">Заявки</button>
+          <button type="button" data-admin-tab="resumes">Резюме</button>
+          <button type="button" data-admin-tab="topics">Темы и голосования</button>
+          <button type="button" data-admin-tab="activity">Журнал</button>
+        </div>
+
+        <section class="admin-panel" data-admin-panel="registrations">
+          <div class="admin-panel-head">
+            <h3>Регистрации и взносы</h3>
+            <input id="registrationSearch" placeholder="ID, имя или email">
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ID</th><th>Участник</th><th>Формат</th><th>Сумма</th><th>Статус</th><th></th></tr></thead><tbody id="registrationRows"></tbody></table></div>
+        </section>
+
+        <section class="admin-panel" data-admin-panel="resumes" hidden>
+          <div class="admin-panel-head">
+            <h3>Резюме и обработка</h3>
+            <input id="resumeAdminSearch" placeholder="ID, имя, роль или навык">
+          </div>
+          <div id="resumeAdminRows" class="admin-records"></div>
+        </section>
+
+        <section class="admin-panel" data-admin-panel="topics" hidden>
+          <div class="admin-panel-head">
+            <h3>Темы сообщества и голосования</h3>
+            <input id="topicAdminSearch" placeholder="Название, вопрос, категория или текст">
+          </div>
+          <div id="topicAdminRows" class="admin-records"></div>
+        </section>
+
+        <section class="admin-panel" data-admin-panel="activity" hidden>
+          <div class="admin-panel-head">
+            <h3>Журнал действий</h3>
+            <button class="button secondary" id="clearActivityButton" type="button">Очистить журнал</button>
+          </div>
+          <ol class="admin-activity" id="adminActivity"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>Кооператив «Коло»</span><a href="index.html">На главную</a></footer>
+  <script src="i18n.js?v=32"></script>
+  <script src="admin.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,168 @@
+body {
+  margin: 0;
+  color: #17202a;
+  background: #eef3f8;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.document {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 54px clamp(18px, 6vw, 76px);
+  background: #fff;
+}
+
+.doc-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #17202a;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 800;
+}
+
+.brand-mark {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: #fff;
+  background: #df2d3f;
+  border-radius: 50%;
+}
+
+.doc-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.doc-actions a,
+.doc-actions button {
+  padding: 10px 14px;
+  color: #17202a;
+  background: #ffc83d;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.doc-actions select {
+  padding: 10px 12px;
+  color: #17202a;
+  background: #fff;
+  border: 1px solid #d5dee8;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 800;
+}
+
+h1 {
+  margin: 38px 0 12px;
+  font-size: clamp(30px, 5vw, 50px);
+  line-height: 1.05;
+}
+
+h2 {
+  margin-top: 34px;
+  font-size: 24px;
+}
+
+h3 {
+  margin-top: 22px;
+  font-size: 18px;
+}
+
+p,
+li {
+  color: #506070;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+ol,
+ul {
+  padding-left: 24px;
+}
+
+.lead {
+  max-width: 760px;
+  font-size: 18px;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 26px 0;
+}
+
+.meta div,
+.signature,
+.field {
+  padding: 14px;
+  border: 1px solid #d5dee8;
+  border-radius: 8px;
+}
+
+.signature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.field-list {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0;
+}
+
+.line {
+  display: inline-block;
+  min-width: 260px;
+  border-bottom: 1px solid #17202a;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+}
+
+th,
+td {
+  padding: 12px;
+  border: 1px solid #d5dee8;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eef3f8;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .document {
+    max-width: none;
+    padding: 0;
+  }
+
+  .doc-actions {
+    display: none;
+  }
+}
